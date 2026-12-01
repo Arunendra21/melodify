@@ -19,6 +19,7 @@ import app.melodify.ui.MelodifyApp
 import app.melodify.ui.Navigator
 import app.melodify.ui.Route
 import app.melodify.ui.Screen
+import app.melodify.ui.screens.OnboardingScreen
 import app.melodify.ui.player.FullPlayer
 import app.melodify.ui.player.MiniPlayer
 import app.melodify.ui.theme.MelodifyTheme
@@ -49,6 +50,14 @@ class MainActivity : ComponentActivity() {
                     openTransfer = { navigator.selectTab(Route.Transfer) }
                     val playerState by app.player.state.collectAsStateWithLifecycle()
                     var playerOpen by rememberSaveable { mutableStateOf(false) }
+                    val onboarded by app.settings.onboardingDone.flow.collectAsStateWithLifecycle()
+                    if (!onboarded) {
+                        OnboardingScreen { transfer ->
+                            app.settings.onboardingDone.value = true
+                            if (transfer) navigator.selectTab(Route.Transfer)
+                        }
+                        return@Surface
+                    }
                     Box(Modifier.fillMaxSize()) {
                         MelodifyApp(navigator, miniPlayer = { MiniPlayer(playerState) { playerOpen = true } }) { route -> Screen(route) }
                         FullPlayer(playerOpen, playerState, onClose = { playerOpen = false },

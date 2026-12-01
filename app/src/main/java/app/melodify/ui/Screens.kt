@@ -7,7 +7,11 @@ import androidx.compose.material.icons.rounded.Construction
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import app.melodify.ui.components.EmptyState
+import app.melodify.ui.screens.AboutScreen
 import app.melodify.ui.screens.AlbumScreen
+import app.melodify.ui.screens.HelpScreen
+import app.melodify.ui.screens.ServicesScreen
+import app.melodify.ui.screens.SettingsScreen
 import app.melodify.ui.screens.ArtistScreen
 import app.melodify.ui.screens.EqualizerScreen
 import app.melodify.ui.screens.HistoryScreen
@@ -38,6 +42,10 @@ fun Screen(route: Route) {
         is Route.OnlinePlaylist -> OnlinePlaylistScreen(route)
         Route.Equalizer -> EqualizerScreen()
         Route.Transfer -> TransferScreen()
+        Route.Settings -> SettingsScreen()
+        Route.Services -> ServicesScreen()
+        Route.Help -> HelpScreen()
+        Route.About -> AboutScreen()
         Route.TransferHistory -> TransferHistoryScreen()
         is Route.TransferReport -> TransferReportScreen(route.jobId)
         else -> Column(Modifier.fillMaxSize()) {
