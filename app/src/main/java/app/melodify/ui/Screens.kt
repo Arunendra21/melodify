@@ -7,7 +7,10 @@ import androidx.compose.material.icons.rounded.Construction
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import app.melodify.ui.components.EmptyState
+import app.melodify.ui.screens.AlbumScreen
+import app.melodify.ui.screens.ArtistScreen
 import app.melodify.ui.screens.HistoryScreen
+import app.melodify.ui.screens.OnlinePlaylistScreen
 import app.melodify.ui.screens.HomeScreen
 import app.melodify.ui.screens.LibraryScreen
 import app.melodify.ui.screens.LikedSongsScreen
@@ -26,6 +29,9 @@ fun Screen(route: Route) {
         Route.LikedSongs -> LikedSongsScreen()
         Route.History -> HistoryScreen()
         is Route.LocalPlaylist -> LocalPlaylistScreen(route.id)
+        is Route.Album -> AlbumScreen(route)
+        is Route.Artist -> ArtistScreen(route)
+        is Route.OnlinePlaylist -> OnlinePlaylistScreen(route)
         else -> Column(Modifier.fillMaxSize()) {
             TopBar(route::class.simpleName.orEmpty(), onBack = { nav.back() })
             EmptyState(Icons.Rounded.Construction, "Almost here", "This part of Melodify is still being built.")
