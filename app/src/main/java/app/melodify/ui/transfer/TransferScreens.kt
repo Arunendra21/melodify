@@ -138,6 +138,7 @@ private fun SourceView(vm: TransferViewModel) {
             Text("FROM", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = Space.gutter, top = Space.xl, bottom = Space.sm))
         }
         item { SourceCard(Icons.Rounded.MusicNote, "Spotify", "Liked songs and playlists. Free accounts work.", Color(0xFF1DB954)) { vm.chooseSpotify() } }
+        item { ImportExportCards(vm) }
         item { Text("NOT AVAILABLE YET", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = Space.gutter, top = Space.xl, bottom = Space.sm)) }
         items(unavailable) { (name, why) ->
             Row(Modifier.fillMaxWidth().padding(horizontal = Space.gutter, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {

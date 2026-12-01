@@ -72,7 +72,7 @@ class TransferService : Service() {
             is TransferPhase.Matching -> nm.notify(ID_PROGRESS, progress("Finding songs on YouTube Music", "${p.done} of ${p.total}" + if (p.current.isNotEmpty()) " • ${p.current}" else "", p.done, p.total))
             is TransferPhase.Writing -> nm.notify(ID_PROGRESS, progress("Adding songs to your library", null, 0, 0))
             is TransferPhase.Review -> finish("Almost done: check ${p.uncertain.size} songs", "Tap to pick the right matches and finish.")
-            is TransferPhase.Done -> finish("Your Spotify library is in Melodify",
+            is TransferPhase.Done -> finish("Your music is in Melodify",
                 "${p.report.likedAdded} liked songs added, ${p.report.playlists.size} playlists copied. Tap to see the report.")
             is TransferPhase.Failed -> finish("Transfer stopped", p.message)
             TransferPhase.Idle -> Unit
