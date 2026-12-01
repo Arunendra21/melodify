@@ -17,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.melodify.ui.MelodifyApp
 import app.melodify.ui.Navigator
+import app.melodify.ui.Route
 import app.melodify.ui.Screen
 import app.melodify.ui.player.FullPlayer
 import app.melodify.ui.player.MiniPlayer
@@ -39,7 +40,8 @@ class MainActivity : ComponentActivity() {
                     var playerOpen by rememberSaveable { mutableStateOf(false) }
                     Box(Modifier.fillMaxSize()) {
                         MelodifyApp(navigator, miniPlayer = { MiniPlayer(playerState) { playerOpen = true } }) { route -> Screen(route) }
-                        FullPlayer(playerOpen, playerState, onClose = { playerOpen = false })
+                        FullPlayer(playerOpen, playerState, onClose = { playerOpen = false },
+                            onEqualizer = { playerOpen = false; navigator.push(Route.Equalizer) })
                     }
                 }
             }

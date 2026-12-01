@@ -45,6 +45,7 @@ import androidx.compose.material.icons.rounded.RepeatOne
 import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.material.icons.rounded.SkipNext
 import androidx.compose.material.icons.rounded.SkipPrevious
+import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -139,7 +140,7 @@ private fun PlayPause(state: PlayerState, small: Boolean, onClick: () -> Unit) {
 /** Full-screen player. [lyrics] is drawn in place of the artwork when the lyrics button is on. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun FullPlayer(visible: Boolean, state: PlayerState, onClose: () -> Unit, lyrics: @Composable (Modifier) -> Unit = {}) {
+fun FullPlayer(visible: Boolean, state: PlayerState, onClose: () -> Unit, onEqualizer: () -> Unit = {}) {
     AnimatedVisibility(visible && state.song != null, enter = slideInVertically { it }, exit = slideOutVertically { it }) {
         val song = state.song ?: return@AnimatedVisibility
         val app = App.get(LocalContext.current)
@@ -166,10 +167,11 @@ fun FullPlayer(visible: Boolean, state: PlayerState, onClose: () -> Unit, lyrics
                         Text("PLAYING FROM", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Text(song.album ?: song.artistLine, style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
+                    IconButton(onClick = onEqualizer) { Icon(Icons.Rounded.Tune, "Equalizer") }
                     IconButton(onClick = { showMenu = true }) { Icon(Icons.Rounded.MoreVert, "More") }
                 }
                 Spacer(Modifier.weight(0.6f))
-                if (showLyrics) lyrics(Modifier.fillMaxWidth().weight(4f))
+                if (showLyrics) LyricsView(song, state.positionMs, Modifier.fillMaxWidth().weight(4f))
                 else Artwork(song.thumbnail, song.title, Modifier.fillMaxWidth().aspectRatio(1f), shape = MaterialTheme.shapes.large)
                 Spacer(Modifier.weight(0.6f))
                 Row(verticalAlignment = Alignment.CenterVertically) {

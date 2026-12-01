@@ -25,6 +25,7 @@ class App : Application(), SingletonImageLoader.Factory {
     val resolver by lazy { StreamResolver { settings.audioQuality.value } }
     val equalizer by lazy { AudioEffects(settings) }
     val player by lazy { PlayerConnection(this, youtube) }
+    val lyrics by lazy { app.melodify.lyrics.LyricsProvider(library) }
 
     override fun newImageLoader(context: PlatformContext): ImageLoader =
         ImageLoader.Builder(context)
