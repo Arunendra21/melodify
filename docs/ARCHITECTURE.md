@@ -43,7 +43,7 @@ Weak spots seen in the source and in use:
 | Spotify import | Login (or reuse a Meld login), read liked songs and playlists, match with confidence scores, review screen, duplicate detection, background job with notification, resume, retry, per-playlist report, history |
 | Other import and export | Meld backup (import and export), CSV, M3U, JSPF playlists, full Melodify library backup and restore |
 | Comparison | Spotify vs Melodify library comparison and missing song finder |
-| Settings | Theme (system, light, dark, pure black), accent color, audio quality, cache size, normalization, import presets, scheduled re-sync |
+| Settings | Theme (system, light, dark, pure black), accent color, audio quality, cache size, normalization, transfer defaults, re-sync reminders |
 
 ### Not in Melodify, and why
 
@@ -141,20 +141,20 @@ The job runs in a foreground service with a progress notification and survives l
 ## 9. Checklist
 
 - [x] 1. Project setup, toolchain, CI, architecture
-- [ ] 2. Design system and app shell
-- [ ] 3. Database and repositories
-- [ ] 4. YouTube Music search
-- [ ] 5. Home, album, artist and playlist pages
-- [ ] 6. Playback service and stream resolver
-- [ ] 7. Player screens and queue
-- [ ] 8. Home and search screens
-- [ ] 9. Library screens and song actions
-- [ ] 10. Album, artist and playlist screens
-- [ ] 11. Lyrics, equalizer and sleep timer
-- [ ] 12. Spotify login and library reader
-- [ ] 13. Transfer engine
-- [ ] 14. Transfer screens, review and history
-- [ ] 15. Import and export formats, Meld backup
-- [ ] 16. Onboarding, connected services, settings, help
-- [ ] 17. Stats, library comparison, scheduled sync
-- [ ] 18. Polish, tests and release
+- [x] 2. Design system and app shell
+- [x] 3. Database and repositories
+- [x] 4. YouTube Music search
+- [x] 5. Home, album, artist and playlist pages
+- [x] 6. Playback service and stream resolver
+- [x] 7. Player screens and queue
+- [x] 8. Home and search screens
+- [x] 9. Library screens and song actions
+- [x] 10. Album, artist and playlist screens
+- [x] 11. Lyrics, equalizer and sleep timer
+- [x] 12. Spotify login and library reader
+- [x] 13. Transfer engine
+- [x] 14. Transfer screens, review and history
+- [x] 15. Import and export formats, Meld backup
+- [x] 16. Onboarding, connected services, settings, help
+- [x] 17. Stats, library comparison, scheduled sync
+- [x] 18. Polish, tests and release
