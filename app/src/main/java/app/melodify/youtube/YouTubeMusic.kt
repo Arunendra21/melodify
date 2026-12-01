@@ -15,8 +15,10 @@ import java.util.Locale
 class YouTubeMusic(
     private val region: () -> String = { "IN" },
     private val language: () -> String = { "en" },
-    private val transport: (String, String) -> String = { url, body -> Http.post(url, body, HEADERS) },
+    private val transport: (String, String, Map<String, String>) -> String = { url, body, headers -> Http.post(url, body, headers) },
 ) {
+    /** Anonymous visitor id YouTube hands out on the first response; continuations need it. */
+    @Volatile var visitorData: String? = null
     private fun clientVersion() = "1." + SimpleDateFormat("yyyyMMdd", Locale.US).format(Date()) + ".01.00"
 
     private fun body(extra: JSONObject.() -> Unit) = JSONObject()
@@ -26,8 +28,33 @@ class YouTubeMusic(
         .apply(extra)
 
     suspend fun post(endpoint: String, extra: JSONObject.() -> Unit): JSONObject = withContext(Dispatchers.IO) {
-        JSONObject(transport("$BASE$endpoint?prettyPrint=false", body(extra).toString()))
+        val headers = visitorData?.let { HEADERS + ("X-Goog-Visitor-Id" to it) } ?: HEADERS
+        val json = JSONObject(transport("$BASE$endpoint?prettyPrint=false", body(extra).toString(), headers))
+        if (visitorData == null) {
+            json.optJSONObject("responseContext")?.optString("visitorData")?.ifEmpty { null }?.let { visitorData = it }
+        }
+        json
     }
+
+    suspend fun home(): HomePage = BrowseParser.home(post("browse") { put("browseId", "FEmusic_home") })
+    suspend fun homeMore(continuation: String): HomePage = BrowseParser.homeContinuation(post("browse") { put("continuation", continuation) })
+    suspend fun album(browseId: String): AlbumPage = BrowseParser.album(browseId, post("browse") { put("browseId", browseId) })
+    suspend fun artist(browseId: String): ArtistPage = BrowseParser.artist(browseId, post("browse") { put("browseId", browseId) })
+    suspend fun playlist(browseId: String): PlaylistPage {
+        val id = if (browseId.startsWith("VL") || browseId.startsWith("MPRE") || browseId.startsWith("FE")) browseId else "VL$browseId"
+        return BrowseParser.playlist(id, post("browse") { put("browseId", id) })
+    }
+    suspend fun playlistMore(continuation: String) = BrowseParser.playlistContinuation(post("browse") { put("continuation", continuation) })
+
+    /** Up next for a song: its radio, or the rest of a playlist/album when one is given. */
+    suspend fun next(videoId: String?, playlistId: String? = null): NextPage = BrowseParser.next(post("next") {
+        videoId?.let { put("videoId", it) }
+        put("playlistId", playlistId ?: "RDAMVM$videoId")
+        put("isAudioOnly", true); put("enablePersistentPlaylistPanel", true); put("tunerSettingValue", "AUTOMIX_SETTING_NORMAL")
+    })
+    suspend fun nextMore(continuation: String, playlistId: String): NextPage = BrowseParser.nextContinuation(post("next") {
+        put("continuation", continuation); put("playlistId", playlistId); put("isAudioOnly", true); put("enablePersistentPlaylistPanel", true)
+    })
 
     suspend fun search(query: String, filter: SearchFilter = SearchFilter.ALL): SearchPage {
         val root = post("search") { put("query", query); filter.params?.let { put("params", it) } }

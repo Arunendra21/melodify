@@ -70,7 +70,7 @@ class YtSearchTest {
 
     @Test fun clientSendsRegionLanguageAndFilter() = runTest {
         var sentUrl = ""; var sent = JSONObject()
-        val yt = YouTubeMusic(region = { "US" }, language = { "hi" }, transport = { url, body ->
+        val yt = YouTubeMusic(region = { "US" }, language = { "hi" }, transport = { url, body, _ ->
             sentUrl = url; sent = JSONObject(body); res("search_albums.json").toString()
         })
         val page = yt.search("aashiqui 2", SearchFilter.ALBUMS)
