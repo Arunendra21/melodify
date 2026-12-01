@@ -18,6 +18,9 @@ import app.melodify.ui.screens.LikedSongsScreen
 import app.melodify.ui.screens.LocalPlaylistScreen
 import app.melodify.ui.screens.SearchScreen
 import app.melodify.ui.screens.TopBar
+import app.melodify.ui.transfer.TransferHistoryScreen
+import app.melodify.ui.transfer.TransferReportScreen
+import app.melodify.ui.transfer.TransferScreen
 
 /** Maps every route to its screen. */
 @Composable
@@ -34,6 +37,9 @@ fun Screen(route: Route) {
         is Route.Artist -> ArtistScreen(route)
         is Route.OnlinePlaylist -> OnlinePlaylistScreen(route)
         Route.Equalizer -> EqualizerScreen()
+        Route.Transfer -> TransferScreen()
+        Route.TransferHistory -> TransferHistoryScreen()
+        is Route.TransferReport -> TransferReportScreen(route.jobId)
         else -> Column(Modifier.fillMaxSize()) {
             TopBar(route::class.simpleName.orEmpty(), onBack = { nav.back() })
             EmptyState(Icons.Rounded.Construction, "Almost here", "This part of Melodify is still being built.")

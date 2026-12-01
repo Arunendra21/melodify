@@ -26,6 +26,14 @@ import app.melodify.ui.theme.MelodifyTheme
 class MainActivity : ComponentActivity() {
     companion object { const val EXTRA_OPEN = "open" }
 
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        if (intent.getStringExtra(EXTRA_OPEN) == "transfer") openTransfer?.invoke()
+    }
+
+    private var openTransfer: (() -> Unit)? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
@@ -37,7 +45,8 @@ class MainActivity : ComponentActivity() {
             val dynamic by app.settings.dynamicColor.flow.collectAsStateWithLifecycle()
             MelodifyTheme(mode, black, dynamic) {
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-                    val navigator = remember { Navigator() }
+                    val navigator = remember { Navigator(if (intent?.getStringExtra(EXTRA_OPEN) == "transfer") Route.Transfer else Route.Home) }
+                    openTransfer = { navigator.selectTab(Route.Transfer) }
                     val playerState by app.player.state.collectAsStateWithLifecycle()
                     var playerOpen by rememberSaveable { mutableStateOf(false) }
                     Box(Modifier.fillMaxSize()) {
