@@ -9,6 +9,8 @@ import androidx.compose.ui.Modifier
 import app.melodify.ui.components.EmptyState
 import app.melodify.ui.screens.AboutScreen
 import app.melodify.ui.screens.AlbumScreen
+import app.melodify.ui.screens.CompareScreen
+import app.melodify.ui.screens.StatsScreen
 import app.melodify.ui.screens.HelpScreen
 import app.melodify.ui.screens.ServicesScreen
 import app.melodify.ui.screens.SettingsScreen
@@ -43,6 +45,8 @@ fun Screen(route: Route) {
         Route.Equalizer -> EqualizerScreen()
         Route.Transfer -> TransferScreen()
         Route.Settings -> SettingsScreen()
+        Route.Stats -> StatsScreen()
+        Route.Compare -> CompareScreen()
         Route.Services -> ServicesScreen()
         Route.Help -> HelpScreen()
         Route.About -> AboutScreen()

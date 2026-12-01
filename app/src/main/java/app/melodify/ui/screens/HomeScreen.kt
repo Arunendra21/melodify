@@ -48,6 +48,7 @@ import app.melodify.ui.components.SectionHeader
 import app.melodify.ui.components.ShimmerBox
 import app.melodify.ui.components.SquareCard
 import app.melodify.ui.theme.Space
+import app.melodify.ui.transfer.ResyncBanner
 import app.melodify.youtube.HomeSection
 import kotlinx.coroutines.launch
 import java.util.Calendar
@@ -118,6 +119,7 @@ fun HomeScreen() {
                     IconButton(onClick = { nav.push(Route.Settings) }) { Icon(Icons.Outlined.Settings, "Settings") }
                 }
             }
+            if (app.settings.resyncDue()) item { ResyncBanner { nav.selectTab(Route.Transfer) } }
             if (history.isNotEmpty()) item {
                 SectionHeader("Recently played", action = "History") { nav.push(Route.History) }
                 LazyRow(contentPadding = PaddingValues(horizontal = Space.gutter), horizontalArrangement = Arrangement.spacedBy(Space.md)) {

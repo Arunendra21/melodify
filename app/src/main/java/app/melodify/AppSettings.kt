@@ -22,6 +22,7 @@ class AppSettings(context: Context) {
 
     private fun bool(k: String, d: Boolean) = Pref(k, d, { p, key, def -> p.getBoolean(key, def) }, { e, key, v -> e.putBoolean(key, v) })
     private fun int(k: String, d: Int) = Pref(k, d, { p, key, def -> p.getInt(key, def) }, { e, key, v -> e.putInt(key, v) })
+    private fun long(k: String, d: Long) = Pref(k, d, { p, key, def -> p.getLong(key, def) }, { e, key, v -> e.putLong(key, v) })
     private fun string(k: String, d: String) = Pref(k, d, { p, key, def -> p.getString(key, def) ?: def }, { e, key, v -> e.putString(key, v) })
 
     val themeMode = Pref("themeMode", ThemeMode.SYSTEM,
@@ -54,4 +55,12 @@ class AppSettings(context: Context) {
     val importAllPlaylists = bool("importAllPlaylists", true)
     val autoAcceptPossible = bool("autoAcceptPossible", false)
     val scheduledSyncDays = int("scheduledSyncDays", 0)
+    val lastSpotifySync = long("lastSpotifySync", 0L)
+
+    /** True when the user asked for re-sync reminders and the last Spotify transfer is older than that. */
+    fun resyncDue(now: Long = System.currentTimeMillis()): Boolean {
+        val days = scheduledSyncDays.value
+        val last = lastSpotifySync.value
+        return days > 0 && last > 0 && now - last >= days * 86_400_000L
+    }
 }

@@ -125,7 +125,11 @@ private fun SourceView(vm: TransferViewModel) {
     val jobs by remember { app.library.jobs() }.collectAsState(emptyList())
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = Space.xxl)) {
         item {
-            TopBar("Transfer") { TextButton(onClick = { nav.push(Route.TransferHistory) }) { Icon(Icons.Rounded.History, null); Spacer(Modifier.width(6.dp)); Text("History") } }
+            TopBar("Transfer") {
+                TextButton(onClick = { nav.push(Route.Compare) }) { Text("Compare") }
+                TextButton(onClick = { nav.push(Route.TransferHistory) }) { Icon(Icons.Rounded.History, null); Spacer(Modifier.width(6.dp)); Text("History") }
+            }
+            if (app.settings.resyncDue()) ResyncBanner { vm.chooseSpotify() }
             Box(Modifier.padding(horizontal = Space.gutter).fillMaxWidth()
                 .background(Brush.linearGradient(listOf(Brand.IrisDeep, Brand.Iris, Brand.Coral)), MaterialTheme.shapes.large).padding(Space.xl)) {
                 Column {
@@ -507,6 +511,21 @@ fun TransferReportScreen(jobId: Long) {
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+fun ResyncBanner(onClick: () -> Unit) {
+    Surface(onClick = onClick, color = MaterialTheme.colorScheme.primaryContainer, shape = MaterialTheme.shapes.medium,
+        modifier = Modifier.fillMaxWidth().padding(horizontal = Space.gutter, vertical = Space.sm)) {
+        Row(Modifier.padding(Space.lg), verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Rounded.SwapHoriz, null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
+            Spacer(Modifier.width(Space.md))
+            Column(Modifier.weight(1f)) {
+                Text("Time to re-sync from Spotify", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onPrimaryContainer)
+                Text("New likes and playlist changes come over; nothing is duplicated.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onPrimaryContainer)
             }
         }
     }

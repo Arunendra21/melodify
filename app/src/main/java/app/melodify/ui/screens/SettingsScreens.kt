@@ -169,7 +169,8 @@ fun SettingsScreen() {
             Toggle("Include liked songs", null, s.importLiked)
             Toggle("Select all playlists", null, s.importAllPlaylists)
             Toggle("Accept uncertain matches", "Off means you check each one (recommended)", s.autoAcceptPossible)
-            Choice("Re-sync from Spotify", listOf(0 to "Off", 1 to "Every day", 7 to "Every week"), s.scheduledSyncDays)
+            Choice("Remind me to re-sync from Spotify", listOf(0 to "Off", 1 to "Every day", 7 to "Every week", 30 to "Every month"), s.scheduledSyncDays)
+            Item("Compare Spotify and Melodify", "See which liked songs are missing", onClick = { nav.push(Route.Compare) })
             Item("Transfer history", onClick = { nav.push(Route.TransferHistory) })
         }
         item {
