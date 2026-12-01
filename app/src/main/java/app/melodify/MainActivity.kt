@@ -24,6 +24,8 @@ import app.melodify.ui.player.MiniPlayer
 import app.melodify.ui.theme.MelodifyTheme
 
 class MainActivity : ComponentActivity() {
+    companion object { const val EXTRA_OPEN = "open" }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)

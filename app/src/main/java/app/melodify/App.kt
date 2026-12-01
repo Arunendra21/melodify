@@ -25,6 +25,11 @@ class App : Application(), SingletonImageLoader.Factory {
     val resolver by lazy { StreamResolver { settings.audioQuality.value } }
     val equalizer by lazy { AudioEffects(settings) }
     val player by lazy { PlayerConnection(this, youtube) }
+    val transfer by lazy {
+        app.melodify.transfer.TransferEngine(library, search = { q, f ->
+            youtube.search(q, f).items.filterIsInstance<app.melodify.youtube.SongItem>().map { it.song }
+        })
+    }
     val lyrics by lazy { app.melodify.lyrics.LyricsProvider(library) }
 
     override fun newImageLoader(context: PlatformContext): ImageLoader =
