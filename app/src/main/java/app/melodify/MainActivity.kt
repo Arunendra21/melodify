@@ -26,7 +26,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        val settings = (application as MelodifyApplication).settings
+        val settings = App.get(this).settings
+        App.get(this).player.connect()
         setContent {
             val mode by settings.themeMode.flow.collectAsStateWithLifecycle()
             val black by settings.pureBlack.flow.collectAsStateWithLifecycle()

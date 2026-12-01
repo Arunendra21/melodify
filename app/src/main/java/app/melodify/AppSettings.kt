@@ -43,6 +43,12 @@ class AppSettings(context: Context) {
     val listeningHistoryEnabled = bool("listeningHistory", true)
     val contentRegion = string("contentRegion", "IN")
 
+    val autoplayRadio = bool("autoplayRadio", true)
+    val eqEnabled = bool("eqEnabled", false)
+    val eqPreset = int("eqPreset", -1)
+    val eqBands = string("eqBands", "")
+    val bassBoost = int("bassBoost", 0)
+
     /** Spotify import defaults ("presets"). */
     val importLiked = bool("importLiked", true)
     val importAllPlaylists = bool("importAllPlaylists", true)
